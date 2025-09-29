@@ -1,11 +1,13 @@
 ﻿using EShopApp.Application.CQRS.Categories.Command.Request;
+using EShopApp.Application.CQRS.Categories.Query.Request;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace EShopAppWebApi.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/[controller]/[action]")]
     [ApiController]
     public class CategoryController : BaseController
     {
@@ -14,5 +16,33 @@ namespace EShopAppWebApi.Controllers
         {
             return Ok(await Sender.Send(request));
         }
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteCategory(int id)
+        {
+            return Ok(await Sender.Send(new DeleteCategoryCommandRequest() { Id = id }));
+        }
+        [HttpGet]
+        public async Task<IActionResult> GetAllCategories([FromQuery] GetAllCategoryQueryRequest request)
+        {
+            return Ok(await Sender.Send(request));
+        }
+        [HttpPut]
+        public async Task<IActionResult> UpdateCategory(UpdateCategoryCommandRequest request)
+        {
+            return Ok(await Sender.Send(request));
+        }
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetCategoryById(int id)
+        {
+            var query = new GetByCategoryIdQueryRequest { Id = id };
+            return Ok(await Sender.Send(query));
+        }
+        [HttpGet("GetCategoryWithProductById{id}")]
+        public async Task<IActionResult> GetCategoryWithProductById(int id)
+        {
+            var query = new GetCategoryWithProductByIdQueryRequest { Id = id };
+            return Ok(await Sender.Send(query));
+        }
+
     }
 }

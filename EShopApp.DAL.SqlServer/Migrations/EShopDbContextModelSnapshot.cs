@@ -22,7 +22,7 @@ namespace EShopApp.DAL.SqlServer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("EShopApp.DAL.SqlServer.Entities.Concretes.Category", b =>
+            modelBuilder.Entity("EShopApp.Domain.Entities.Concretes.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -33,7 +33,7 @@ namespace EShopApp.DAL.SqlServer.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("DeletedDate")
+                    b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
@@ -47,7 +47,7 @@ namespace EShopApp.DAL.SqlServer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("UpdatedDate")
+                    b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -55,7 +55,36 @@ namespace EShopApp.DAL.SqlServer.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("EShopApp.DAL.SqlServer.Entities.Concretes.Product", b =>
+            modelBuilder.Entity("EShopApp.Domain.Entities.Concretes.Order", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("OrderNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Orders");
+                });
+
+            modelBuilder.Entity("EShopApp.Domain.Entities.Concretes.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -69,7 +98,7 @@ namespace EShopApp.DAL.SqlServer.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("DeletedDate")
+                    b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
@@ -89,7 +118,7 @@ namespace EShopApp.DAL.SqlServer.Migrations
                     b.Property<int>("Stock")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UpdatedDate")
+                    b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -99,9 +128,24 @@ namespace EShopApp.DAL.SqlServer.Migrations
                     b.ToTable("Products");
                 });
 
-            modelBuilder.Entity("EShopApp.DAL.SqlServer.Entities.Concretes.Product", b =>
+            modelBuilder.Entity("OrderProduct", b =>
                 {
-                    b.HasOne("EShopApp.DAL.SqlServer.Entities.Concretes.Category", "Category")
+                    b.Property<int>("OrdersId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductsId")
+                        .HasColumnType("int");
+
+                    b.HasKey("OrdersId", "ProductsId");
+
+                    b.HasIndex("ProductsId");
+
+                    b.ToTable("OrderProduct");
+                });
+
+            modelBuilder.Entity("EShopApp.Domain.Entities.Concretes.Product", b =>
+                {
+                    b.HasOne("EShopApp.Domain.Entities.Concretes.Category", "Category")
                         .WithMany("Products")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -110,7 +154,22 @@ namespace EShopApp.DAL.SqlServer.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("EShopApp.DAL.SqlServer.Entities.Concretes.Category", b =>
+            modelBuilder.Entity("OrderProduct", b =>
+                {
+                    b.HasOne("EShopApp.Domain.Entities.Concretes.Order", null)
+                        .WithMany()
+                        .HasForeignKey("OrdersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EShopApp.Domain.Entities.Concretes.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("EShopApp.Domain.Entities.Concretes.Category", b =>
                 {
                     b.Navigation("Products");
                 });

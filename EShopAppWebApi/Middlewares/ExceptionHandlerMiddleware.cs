@@ -23,6 +23,16 @@ public class ExceptionHandlerMiddleware
             var message = new ErrorResponse(error.Message, ErrorResponse.ErrorTypes.BAD_REQUEST);
             await WriteError(context, HttpStatusCode.BadRequest, message);
         }
+        catch(NotFoundException error)
+        {
+            var message = new ErrorResponse(error.Message, ErrorResponse.ErrorTypes.NOT_FOUND);
+            await WriteError(context, HttpStatusCode.NotFound, message);
+        }
+        //catch (Exception error)
+        //{
+        //    var message = new ErrorResponse(error.Message, ErrorResponse.ErrorTypes.NOT_FOUND);
+        //    await WriteError(context, HttpStatusCode.InternalServerError, message);
+        //}
         //catch (Exception error)
         //{
         //    var message = new ErrorResponse(error.Message, ErrorResponse.ErrorTypes.NOT_FOUND);

@@ -10,6 +10,12 @@ namespace EShopApp.Application.CQRS.Categories.Handler.CommandHandler;
 public class AddCategoryCommandHandler : IRequestHandler<AddCategoryCommandRequest, ResponseModel<AddCategoryCommandResponse>>
 {
     private readonly IUnitOfWork _unitOfWork;
+
+    public AddCategoryCommandHandler(IUnitOfWork unitOfWork)
+    {
+        _unitOfWork = unitOfWork;
+    }
+
     public async Task<ResponseModel<AddCategoryCommandResponse>> Handle(AddCategoryCommandRequest request, CancellationToken cancellationToken)
     {
         var category = new Category

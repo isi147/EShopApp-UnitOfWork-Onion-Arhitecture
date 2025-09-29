@@ -6,5 +6,6 @@ public interface IUnitOfWork
 {
     public IProductRepository Products { get; }
     public ICategoryRepository Categories { get; }
+    public IOrderRepository Orders { get; }
     Task SaveChangeAsync();
 }

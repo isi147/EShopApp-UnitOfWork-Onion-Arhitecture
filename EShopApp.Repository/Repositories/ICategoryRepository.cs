@@ -9,5 +9,6 @@ public interface ICategoryRepository
     void Delete(int id);
     Task<Category> GetByIdAsync(int id);
     Task<List<Category>> GetAllAsync();
+    Task<Category> GetCategoryWithProductById(int id);
 
 }

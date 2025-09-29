@@ -1,4 +1,5 @@
-﻿using EShopApp.DAL.SqlServer.DbContexts;
+﻿using EShopApp.Common.Exceptions;
+using EShopApp.DAL.SqlServer.DbContexts;
 using EShopApp.Domain.Entities.Concretes;
 using EShopApp.Repository.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -18,7 +19,7 @@ public class SqlCategoryRepository : SqlBaseRepository, ICategoryRepository
 
     public void Delete(int id)
     {
-        var category = _context.Categories.FirstOrDefault(c => c.Id == id && !c.IsDeleted) ?? throw new Exception();
+        var category = _context.Categories.FirstOrDefault(c => c.Id == id && !c.IsDeleted) ?? throw new NotFoundException("Category not found");
         category.IsDeleted = true;
         category.DeletedDate = DateTime.Now;
     }
@@ -31,6 +32,12 @@ public class SqlCategoryRepository : SqlBaseRepository, ICategoryRepository
     public Task<Category> GetByIdAsync(int id)
     {
         var category = _context.Categories.FirstOrDefaultAsync(c => c.Id == id && !c.IsDeleted);
+        return category ?? throw new Exception();
+    }
+
+    public async Task<Category> GetCategoryWithProductById(int id)
+    {
+        var category = await _context.Categories.Include(c => c.Products).FirstOrDefaultAsync(c => c.Id == id && c.IsDeleted == false) ?? throw new NotFoundException("Product not found");
         return category ?? throw new Exception();
     }
 

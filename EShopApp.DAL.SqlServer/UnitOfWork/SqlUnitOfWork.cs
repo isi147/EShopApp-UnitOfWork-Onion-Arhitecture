@@ -20,11 +20,14 @@ public class SqlUnitOfWork : IUnitOfWork
 
     public SqlCategoryRepository _categoryRepository;
     public SqlProductRepository _productRepository;
+    public SqlOrderRepository _orderRepository;
 
 
     public IProductRepository Products => _productRepository ??= new SqlProductRepository(_connectionString, _context);
 
     public ICategoryRepository Categories => _categoryRepository ??= new SqlCategoryRepository(_connectionString, _context);
+
+    public IOrderRepository Orders => _orderRepository ??= new SqlOrderRepository(_connectionString, _context);
 
     public async Task SaveChangeAsync()
     {
