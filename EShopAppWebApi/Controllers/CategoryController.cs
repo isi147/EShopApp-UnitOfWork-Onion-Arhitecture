@@ -1,6 +1,8 @@
 ﻿using EShopApp.Application.CQRS.Categories.Command.Request;
 using EShopApp.Application.CQRS.Categories.Query.Request;
+using EShopAppWebApi.Constants;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -9,6 +11,7 @@ namespace EShopAppWebApi.Controllers
 {
     [Route("api/[controller]/[action]")]
     [ApiController]
+    [Authorize(Roles =$"{UserRoles.Admin},{UserRoles.Cashier}")]
     public class CategoryController : BaseController
     {
         [HttpPost]
@@ -22,6 +25,7 @@ namespace EShopAppWebApi.Controllers
             return Ok(await Sender.Send(new DeleteCategoryCommandRequest() { Id = id }));
         }
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> GetAllCategories([FromQuery] GetAllCategoryQueryRequest request)
         {
             return Ok(await Sender.Send(request));
